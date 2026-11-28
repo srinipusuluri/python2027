@@ -2406,5 +2406,25 @@ renderQuiz();
     toast.classList.add('show');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show')},4000)});
 })();
 </script>
+<script>
+/* Deep links: python2027/#<lesson-id> (e.g. #core-func) or #<module> (e.g. #core)
+   scrolls to that section after the page finishes its own start-up, and highlights it. */
+(function(){
+  function go(){
+    var id=decodeURIComponent(location.hash.slice(1));
+    if(!id||id==='top')return;
+    var el=document.getElementById(id);
+    if(!el)return;
+    var p=el;while(p&&p!==document.body){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}
+    el.scrollIntoView({behavior:'auto',block:'start'});
+    el.classList.remove('deeplink-flash');void el.offsetWidth;el.classList.add('deeplink-flash');
+  }
+  window.addEventListener('load',function(){setTimeout(go,250)});
+  window.addEventListener('hashchange',go);
+})();
+</script>
+<style>.lesson,section[id]{scroll-margin-top:72px}
+@keyframes dlflash{0%{box-shadow:0 0 0 4px rgba(249,171,0,.9)}100%{box-shadow:0 0 0 4px rgba(249,171,0,0)}}
+.deeplink-flash{animation:dlflash 2.4s ease-out 1}</style>
 </body>
 </html>
